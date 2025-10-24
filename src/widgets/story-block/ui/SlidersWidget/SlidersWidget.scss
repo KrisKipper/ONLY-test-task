@@ -57,11 +57,9 @@
       }
 
       .prev {
-
       }
 
       .next {
-
       }
     }
   }
@@ -152,7 +150,7 @@
           color: var(--blue);
           margin-bottom: 15px;
           font-family: var(--bebas), serif;
-          @include common.responsiveFont(25, 16)
+          @include common.responsiveFont(25, 16);
         }
 
         .description {
@@ -168,7 +166,6 @@
           }
         }
       }
-
     }
 
     .pagination {

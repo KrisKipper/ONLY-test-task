@@ -1,1 +1,1 @@
-export {YEARS_TABS, YEARS_EVENTS} from './data';
+export { YEARS_TABS, YEARS_EVENTS } from './data';

@@ -4,15 +4,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 
 :root {
-  --main-font: "PT Sans", sans-serif;
-  --bebas: "Bebas Neue", sans-serif;
-  --black-blue: #42567A;
+  --main-font: 'PT Sans', sans-serif;
+  --bebas: 'Bebas Neue', sans-serif;
+  --black-blue: #42567a;
   --black-blue-20: #42567a33;
-  --blue: #3877EE;
-  --purple: #EF5DA8;
-  --iris: #5D5FEF;
+  --blue: #3877ee;
+  --purple: #ef5da8;
+  --iris: #5d5fef;
   --background: #ffffff;
-  --grey: #C7CDD9;
+  --grey: #c7cdd9;
 }
 
 * {
@@ -21,29 +21,38 @@
   border: 0;
 }
 
-*, *:before, *:after {
+*,
+*:before,
+*:after {
   -moz-box-sizing: border-box;
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
 }
 
-:focus, :active {
+:focus,
+:active {
   outline: none;
 }
 
-a:focus, a:active {
+a:focus,
+a:active {
   outline: none;
 }
 
-nav, footer, header, aside {
+nav,
+footer,
+header,
+aside {
   display: block;
 }
 
-[inert], [inert] * {
+[inert],
+[inert] * {
   opacity: 0.3;
 }
 
-html, body {
+html,
+body {
   max-width: 100%;
   min-width: 320px;
   font-weight: 400;
@@ -58,7 +67,9 @@ html, body {
   background: var(--background);
 }
 
-input, button, textarea {
+input,
+button,
+textarea {
   font-family: inherit;
 }
 
@@ -68,16 +79,17 @@ input::-ms-clear {
 
 button {
   cursor: pointer;
-  background: transparent
+  background: transparent;
 }
 
 button::-moz-focus-inner {
   padding: 0;
   border: 0;
-  background: transparent
+  background: transparent;
 }
 
-a, a:visited {
+a,
+a:visited {
   text-decoration: none;
   color: var(--text-color-light);
 }
@@ -94,7 +106,12 @@ img {
   vertical-align: top;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-size: inherit;
   font-weight: 400;
 }
@@ -111,7 +128,6 @@ input:-webkit-autofill:focus {
   transition: background-color 5000s ease-in-out 0s; /* Убираем анимацию */
   caret-color: var(--black-grey) !important;
 }
-
 
 input::placeholder {
   color: #000;
@@ -158,7 +174,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: #1F202233;
+    background-color: #1f202233;
     z-index: 99;
     backdrop-filter: blur(1.5px);
     animation: Open 1s forwards ease;

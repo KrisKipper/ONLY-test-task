@@ -1,1 +1,1 @@
-export type {SliderItem, Slider} from './model/types';
+export type { SliderItem, Slider } from './model/types';

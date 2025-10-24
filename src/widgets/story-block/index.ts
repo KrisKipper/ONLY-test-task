@@ -1,1 +1,1 @@
-export {MainView} from './ui/MainView.tsx';
+export { MainView } from './ui/MainView.tsx';
