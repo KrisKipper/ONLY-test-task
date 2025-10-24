@@ -1,10 +1,10 @@
 import React from 'react';
-import { StoryBlock } from '@/widgets/story-block';
+import {MainView} from '@/widgets/story-block';
 
 export const MainPage: React.FC = () => {
     return (
         <main className='main_container'>
-            <StoryBlock />
+            <MainView/>
         </main>
     );
 };

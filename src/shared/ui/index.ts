@@ -1,2 +1,1 @@
-export { Title } from './Title';
-export { YearItem } from './YearItem';
+export {YearItem} from './YearItem';

@@ -1,1 +1,1 @@
-export { StoryBlock } from './ui/StoryBlock';
+export {MainView} from './ui/MainView.tsx';

@@ -2,33 +2,44 @@ import {YEARS_TABS} from "@/shared/api";
 import {useAppDispatch, useAppSelector} from "@/shared/lib";
 import type {CirclePosition} from "@/entities/tab";
 import {setTab} from "@/entities/tab";
+import {useMemo} from "react";
+import {CIRCLE_CONFIG} from "@/shared/config/constants";
 
-export function useCircle() {
-    const tab = useAppSelector((state) => state.tab.currentTab);
+interface NavigationPoint {
+    position: CirclePosition;
+}
+
+export const useCircle = () => {
+    const currentTab = useAppSelector((state) => state.tab.currentTab);
     const dispatch = useAppDispatch();
-    const length = Object.keys(YEARS_TABS)?.length; // Кол-во табов
-    const radius = 265; // Радиус окружности
-    const angleStep = (2 * Math.PI) / length; // Шаг
-    const rotationAngle = 300 - (tab - 1) * (360 / length); // угол наклона при выборе
 
-    const pagination = (): CirclePosition[] => {
-        // Расчет координат для точек пагинации
-        return Array.from({length: length}).map((_, i) => {
-            const angle = i * (angleStep);
-            const x = radius + radius * Math.cos(angle);
-            const y = radius + radius * Math.sin(angle);
+    const totalSections = Object.keys(YEARS_TABS)?.length;
+    const angleIncrement = (2 * Math.PI) / totalSections;
+    const rotationAngle = CIRCLE_CONFIG.BASE_ROTATION - (currentTab - 1) * (CIRCLE_CONFIG.FULL_CIRCLE / totalSections);
+
+    const getNavigationPoints = useMemo((): NavigationPoint[] => {
+        return Array.from({length: totalSections}).map((_, index) => {
+            const currentAngle = index * angleIncrement;
+            const xCoordinate = CIRCLE_CONFIG.RADIUS + CIRCLE_CONFIG.RADIUS * Math.cos(currentAngle);
+            const yCoordinate = CIRCLE_CONFIG.RADIUS + CIRCLE_CONFIG.RADIUS * Math.sin(currentAngle);
 
             return {
-                left: `${x}px`,
-                top: `${y}px`,
+                position: {
+                    left: `${xCoordinate}px`,
+                    top: `${yCoordinate}px`,
+                }
             };
         });
+    }, [totalSections, angleIncrement]);
+
+    const switchToTab = (tabNumber: number) => {
+        dispatch(setTab(tabNumber));
     };
 
     return {
-        tab,
+        currentTab,
         rotationAngle,
-        toTab: (tabNumber: number) => dispatch(setTab(tabNumber)),
-        pagination,
+        switchToTab,
+        getNavigationPoints,
     };
 }

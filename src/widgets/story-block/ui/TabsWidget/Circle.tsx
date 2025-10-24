@@ -1,19 +1,36 @@
-import React from 'react';
+import React, {useMemo} from 'react';
 import {YEARS_TABS} from '@/shared/api';
 import {useCircle} from '@/features/tab-switching';
+import type {CirclePosition} from '@/entities/tab';
+import {CirclePoint} from "@/shared/ui/CirclePoint/CirclePoint.tsx";
+
+interface NavigationPoint {
+    position: CirclePosition;
+}
+
 
 export const Circle: React.FC = () => {
-    const {tab, toTab, pagination, rotationAngle} = useCircle();
+    const {currentTab, switchToTab, getNavigationPoints, rotationAngle} = useCircle();
+
+    const navigationPoints = useMemo(() => getNavigationPoints, [getNavigationPoints]);
 
     return (
-        <div className="circle" style={{transform: `translate(-50%, -50%) rotate(${rotationAngle}deg)`}}>
-            {pagination().map((pos, i) => (
-                <div key={i} className="point_container" style={{...pos, transform: `rotate(${-rotationAngle}deg)`}}>
-                    <div className={`point ${tab == i + 1 ? 'active' : ''}`} onClick={() => toTab(i + 1)}>
-                        <p>{i + 1}</p>
-                    </div>
-                    <div className={`label ${tab == i + 1 ? 'active' : ''}`}>{YEARS_TABS[i + 1]?.name}</div>
-                </div>
+        <div
+            className="circle"
+            style={{
+                transform: `translate(-50%, -50%) rotate(${rotationAngle}deg)`
+            }}
+        >
+            {navigationPoints.map((point: NavigationPoint, index: number) => (
+                <CirclePoint
+                    key={`nav-point-${index}`}
+                    index={index}
+                    position={point.position}
+                    isActive={currentTab === index + 1}
+                    onSelect={() => switchToTab(index + 1)}
+                    label={YEARS_TABS[index + 1]?.name || ''}
+                    rotationOffset={rotationAngle}
+                />
             ))}
         </div>
     );
