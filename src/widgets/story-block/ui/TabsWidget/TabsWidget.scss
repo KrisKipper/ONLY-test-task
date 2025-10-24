@@ -30,8 +30,6 @@
     @include common.mediaMaxWidth(config.$bp-tablet) {
       position: relative;
       padding-left: 0;
-      // max-width: none;
-
       &::before {
         display: none;
       }
@@ -65,13 +63,11 @@
   }
 
   .circle_wrapper {
-    width: 100%;
     position: relative;
     z-index: 10;
     width: 530px;
     height: 530px;
-    // @include common.adaptiveProperty(width, 530, 350);
-    // @include common.adaptiveProperty(height, 530, 350);
+
     @include common.mediaMaxWidth(config.$bp-tablet) {
       width: 100%;
       min-height: 100px;
@@ -146,7 +142,7 @@
           }
         }
 
-        @include common.mediaMinWidth(992) {
+        @include common.mediaMinWidth(config.$bp-md) {
           &:hover {
             width: 56px;
             height: 56px;

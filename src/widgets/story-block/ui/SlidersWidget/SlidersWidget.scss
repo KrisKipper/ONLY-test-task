@@ -49,7 +49,7 @@
           opacity: 0.5;
         }
 
-        @include common.mediaMinWidth(992) {
+        @include common.mediaMinWidth(config.$bp-md) {
           &:hover {
             background-color: #f8f8f8;
           }
@@ -113,7 +113,7 @@
         display: none;
       }
 
-      @include common.mediaMinWidth(992) {
+      @include common.mediaMinWidth(config.$bp-md) {
         &:hover {
           box-shadow: 0 0 12px 0 #3878eeb7;
         }
@@ -151,7 +151,7 @@
         .year {
           color: var(--blue);
           margin-bottom: 15px;
-          font-family: var(--bebas);
+          font-family: var(--bebas), serif;
           @include common.adaptiveFont(25, 16)
         }
 

@@ -1,10 +1,12 @@
+@use './index' as config;
+
 @mixin adaptiveFont($maxFont, $minFont) {
   $addSize: $maxFont - $minFont;
   $addMobSize: $addSize + $addSize * 0.7;
-  @media (max-width: 768px) {
+  @media (max-width: config.$bp-tablet) {
     font-size: calc(#{$minFont + px} + #{$addMobSize} * ((100vw - 320px) / 1920));
   }
-  @media (min-width: 768px) {
+  @media (min-width: config.$bp-tablet) {
     font-size: calc(#{$minFont + px} + #{$addSize} * (100vw / 1920));
   }
 }
@@ -12,22 +14,22 @@
 @mixin adaptiveProperty($property, $max, $min) {
   $addSize: $max - $min;
   $addMobSize: $addSize + $addSize * 0.7;
-  @media (max-width: 768px) {
+  @media (max-width: config.$bp-tablet) {
     #{$property}: calc(#{$min + px} + #{$addMobSize} * ((100vw - 320px) / 1920));
   }
-  @media (min-width: 768px) {
+  @media (min-width: config.$bp-tablet) {
     #{$property}: calc(#{$min + px} + #{$addSize} * (100vw / 1920));
   }
 }
 
 @mixin mediaMaxWidth($maxScreenWidth) {
-  @media screen and (max-width: #{$maxScreenWidth}) {
+  @media screen and (max-width: $maxScreenWidth) {
     @content;
   }
 }
 
 @mixin mediaMinWidth($minScreenWidth) {
-  @media screen and (min-width: #{$minScreenWidth + px}) {
+  @media screen and (min-width: $minScreenWidth) {
     @content;
   }
 }

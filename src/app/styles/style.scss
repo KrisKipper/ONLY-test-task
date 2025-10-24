@@ -1,7 +1,8 @@
-@use './common';
+@use '../../shared/styles/common';
+@use '../../shared/styles/index' as config;
 @import url('https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
-/*--------------*/
+
 :root {
   --main-font: "PT Sans", sans-serif;
   --bebas: "Bebas Neue", sans-serif;
@@ -14,7 +15,6 @@
   --grey: #C7CDD9;
 }
 
-/*--------Обнуление----------*/
 * {
   padding: 0;
   margin: 0;
@@ -46,11 +46,10 @@ nav, footer, header, aside {
 html, body {
   max-width: 100%;
   min-width: 320px;
-  font-size: 100%;
   font-weight: 400;
   line-height: 1;
   font-size: 14px;
-  font-family: var(--main-font);
+  font-family: var(--main-font), serif;
   -ms-text-size-adjust: 100%;
   -moz-text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
@@ -108,9 +107,7 @@ input:-webkit-autofill:focus {
   color: var(--text-color-light) !important;
   -webkit-box-shadow: 0 0 0 1000px var(--background) inset !important;
   -webkit-text-fill-color: var(--text-color-light) !important;
-  transition: background-color 0s 600000s, color 0s 600000s;
-  caret-color: var(--text-color-light);
-  box-shadow: 0 0 0px 1000px white inset !important; /* Заливаем белым */
+  box-shadow: 0 0 0 1000px white inset !important; /* Заливаем белым */
   transition: background-color 5000s ease-in-out 0s; /* Убираем анимацию */
   caret-color: var(--black-grey) !important;
 }
@@ -135,13 +132,10 @@ img {
   -webkit-user-select: none;
   -ms-user-select: none;
   user-select: none;
-  -webkit-user-drag: none; /* для старых версий WebKit (Safari, Chrome до версии 76) */
-  -moz-user-select: none; /* для Firefox */
-  -ms-user-select: none; /* для Internet Explorer/Edge */
-  /* стандартное свойство */
+  -webkit-user-drag: none;
 }
 
-hr { //горизонтальная линия
+hr {
   width: 100%;
   height: 1px;
   background-color: var(--grey3);
@@ -178,12 +172,12 @@ body {
   padding: 0 160px;
   margin-left: auto;
 
-  @include common.mediaMaxWidth(1700) {
+  @include common.mediaMaxWidth(config.$bp-lg) {
     @include common.adaptiveProperty(padding-left, 100, 0);
     @include common.adaptiveProperty(padding-right, 100, 0);
   }
 
-  @include common.mediaMaxWidth(768) {
+  @include common.mediaMaxWidth(config.$bp-tablet) {
     padding: 0 20px;
   }
 
@@ -195,7 +189,7 @@ body {
     border-right: 1px solid var(--black-blue-20);
     display: flex;
     flex-direction: column;
-    gap: 0px;
+    gap: 0;
     @include common.adaptiveProperty(padding-top, 170, 60);
     @include common.adaptiveProperty(padding-bottom, 50, 15);
 
@@ -210,7 +204,7 @@ body {
       transform: translate(-50%, -50%);
     }
 
-    @include common.mediaMaxWidth(991) {
+    @include common.mediaMaxWidth(config.$bp-md) {
       border: 0;
 
       &::after {
