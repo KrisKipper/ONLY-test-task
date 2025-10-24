@@ -1,0 +1,204 @@
+@use '../../../../shared/styles/common';
+@use '../../../../shared/styles/index' as config;
+
+.sliders_container {
+  position: relative;
+  @include common.adaptiveProperty(padding-top, 56, 20);
+
+  @include common.mediaMaxWidth(config.$bp-tablet) {
+    padding-top: 0;
+  }
+
+  .buttons_block {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateY(-100%);
+    z-index: 2;
+    @include common.adaptiveProperty(padding-left, 80, 50);
+    @include common.mediaMaxWidth(config.$bp-tablet) {
+      top: auto;
+      bottom: 0;
+      transform: translateY(0);
+      padding-left: 0;
+    }
+
+    .tabs {
+      margin-bottom: 20px;
+      @include common.mediaMaxWidth(config.$bp-tablet) {
+        margin-bottom: 10px;
+      }
+    }
+
+    .flex {
+      display: flex;
+      align-items: center;
+      @include common.adaptiveProperty(gap, 20, 10);
+
+      button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--black-blue);
+        border-radius: 50%;
+        transition: 0.5s;
+        @include common.adaptiveProperty(width, 50, 25);
+        @include common.adaptiveProperty(height, 50, 25);
+
+        &.disable {
+          opacity: 0.5;
+        }
+
+        @include common.mediaMinWidth(992) {
+          &:hover {
+            background-color: #f8f8f8;
+          }
+        }
+      }
+
+      .prev {
+
+      }
+
+      .next {
+
+      }
+    }
+  }
+
+  .swiper_wrapper {
+    position: relative;
+    @include common.adaptiveProperty(padding-left, 80, 40);
+    @include common.adaptiveProperty(padding-right, 80, 40);
+    @include common.mediaMaxWidth(config.$bp-tablet) {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .anim_wrapper {
+      opacity: 0;
+      transform: translateY(10%);
+      transition: 0.5s;
+
+      @include common.mediaMaxWidth(config.$bp-tablet) {
+        padding-top: 20px;
+        border-top: 1px solid var(--grey);
+      }
+
+      &.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .swiper_button {
+      z-index: 10;
+      transform: translateY(-50%);
+      transition: 0.5s;
+      border-radius: 50%;
+      background-color: var(--background);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 5px 0 #3878eeb7;
+      cursor: pointer;
+      @include common.adaptiveProperty(width, 40, 25);
+      @include common.adaptiveProperty(height, 40, 25);
+
+      &.swiper-button-disabled {
+        opacity: 0;
+      }
+
+      @include common.mediaMaxWidth(config.$bp-tablet) {
+        display: none;
+      }
+
+      @include common.mediaMinWidth(992) {
+        &:hover {
+          box-shadow: 0 0 12px 0 #3878eeb7;
+        }
+      }
+    }
+
+    .swiper_button_right {
+      position: absolute;
+      top: 50%;
+      right: -50px;
+    }
+
+    .swiper_button_left {
+      position: absolute;
+      top: 50%;
+      left: -50px;
+    }
+
+    .slider {
+      width: 100%;
+
+      @include common.mediaMaxWidth(config.$bp-tablet) {
+        padding-bottom: 12dvh;
+      }
+
+      .swiper-slide {
+        position: relative;
+        height: 100%;
+        opacity: 0;
+        animation: Open 0.5s forwards;
+        height: 135px;
+        @include common.adaptiveProperty(width, 320, 160);
+        @include common.adaptiveProperty(margin-right, 80, 25);
+
+        .year {
+          color: var(--blue);
+          margin-bottom: 15px;
+          font-family: var(--bebas);
+          @include common.adaptiveFont(25, 16)
+        }
+
+        .description {
+          color: var(--black-blue);
+          display: -webkit-box;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          line-height: 30px;
+          @include common.adaptiveFont(20, 14);
+          @include common.mediaMaxWidth(config.$bp-tablet) {
+            line-height: 145%;
+          }
+        }
+      }
+
+    }
+
+    .pagination {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      @include common.mediaMinWidth(769) {
+        display: none;
+      }
+
+      .swiper-pagination-bullet {
+        flex: 1;
+        width: 6px;
+        height: 6px;
+        background-color: var(--black-blue);
+        border-radius: 7px;
+        opacity: 0.4;
+        transition: 0.3s;
+        cursor: pointer;
+
+        &.swiper-pagination-bullet-active {
+          opacity: 1;
+        }
+      }
+    }
+  }
+}

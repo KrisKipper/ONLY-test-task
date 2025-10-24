@@ -1,0 +1,1 @@
+export { TabsWidget } from './TabsWidget';
