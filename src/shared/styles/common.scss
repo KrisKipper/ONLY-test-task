@@ -1,13 +1,15 @@
 @use './index' as config;
 
-@mixin adaptiveFont($maxFont, $minFont) {
-  $addSize: $maxFont - $minFont;
-  $addMobSize: $addSize + $addSize * 0.7;
+@mixin responsiveFont($maxSize, $minSize) {
+  $sizeDiff: $maxSize - $minSize;
+  $mobileMultiplier: $sizeDiff * 1.7;
+  
   @media (max-width: config.$bp-tablet) {
-    font-size: calc(#{$minFont + px} + #{$addMobSize} * ((100vw - 320px) / 1920));
+    font-size: calc(#{$minSize}px + #{$mobileMultiplier} * ((100vw - 320px) / 1920));
   }
+  
   @media (min-width: config.$bp-tablet) {
-    font-size: calc(#{$minFont + px} + #{$addSize} * (100vw / 1920));
+    font-size: calc(#{$minSize}px + #{$sizeDiff} * (100vw / 1920));
   }
 }
 

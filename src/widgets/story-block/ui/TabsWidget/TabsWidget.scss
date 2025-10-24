@@ -24,7 +24,7 @@
     color: var(--black-blue);
     font-weight: 700;
     z-index: 1;
-    @include common.adaptiveFont(56, 20);
+    @include common.responsiveFont(56, 20);
     @include common.adaptiveProperty(padding-left, 78, 10);
     @include common.adaptiveProperty(max-width, 353, 150);
     @include common.mediaMaxWidth(config.$bp-tablet) {
@@ -173,7 +173,7 @@
 
       .year_item {
         font-weight: 700;
-        @include common.adaptiveFont(200, 56);
+        @include common.responsiveFont(200, 56);
 
         &.from {
           color: var(--iris);
