@@ -3,7 +3,7 @@
 
 .sliders_container {
   position: relative;
-  @include common.adaptiveProperty(padding-top, 56, 20);
+  @include common.responsiveProperty(padding-top, 56, 20);
 
   @include common.mediaMaxWidth(config.$bp-tablet) {
     padding-top: 0;
@@ -15,7 +15,7 @@
     left: 0;
     transform: translateY(-100%);
     z-index: 2;
-    @include common.adaptiveProperty(padding-left, 80, 50);
+    @include common.responsiveProperty(padding-left, 80, 50);
     @include common.mediaMaxWidth(config.$bp-tablet) {
       top: auto;
       bottom: 0;
@@ -33,7 +33,7 @@
     .flex {
       display: flex;
       align-items: center;
-      @include common.adaptiveProperty(gap, 20, 10);
+      @include common.responsiveProperty(gap, 20, 10);
 
       button {
         display: flex;
@@ -42,8 +42,8 @@
         border: 1px solid var(--black-blue);
         border-radius: 50%;
         transition: 0.5s;
-        @include common.adaptiveProperty(width, 50, 25);
-        @include common.adaptiveProperty(height, 50, 25);
+        @include common.responsiveProperty(width, 50, 25);
+        @include common.responsiveProperty(height, 50, 25);
 
         &.disable {
           opacity: 0.5;
@@ -68,8 +68,8 @@
 
   .swiper_wrapper {
     position: relative;
-    @include common.adaptiveProperty(padding-left, 80, 40);
-    @include common.adaptiveProperty(padding-right, 80, 40);
+    @include common.responsiveProperty(padding-left, 80, 40);
+    @include common.responsiveProperty(padding-right, 80, 40);
     @include common.mediaMaxWidth(config.$bp-tablet) {
       padding-left: 0;
       padding-right: 0;
@@ -102,8 +102,8 @@
       justify-content: center;
       box-shadow: 0 0 5px 0 #3878eeb7;
       cursor: pointer;
-      @include common.adaptiveProperty(width, 40, 25);
-      @include common.adaptiveProperty(height, 40, 25);
+      @include common.responsiveProperty(width, 40, 25);
+      @include common.responsiveProperty(height, 40, 25);
 
       &.swiper-button-disabled {
         opacity: 0;
@@ -145,8 +145,8 @@
         opacity: 0;
         animation: Open 0.5s forwards;
         height: 135px;
-        @include common.adaptiveProperty(width, 320, 160);
-        @include common.adaptiveProperty(margin-right, 80, 25);
+        @include common.responsiveProperty(width, 320, 160);
+        @include common.responsiveProperty(margin-right, 80, 25);
 
         .year {
           color: var(--blue);

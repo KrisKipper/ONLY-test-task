@@ -13,14 +13,16 @@
   }
 }
 
-@mixin adaptiveProperty($property, $max, $min) {
-  $addSize: $max - $min;
-  $addMobSize: $addSize + $addSize * 0.7;
+@mixin responsiveProperty($prop, $maxValue, $minValue) {
+  $valueDiff: $maxValue - $minValue;
+  $mobileBoost: $valueDiff * 1.7;
+  
   @media (max-width: config.$bp-tablet) {
-    #{$property}: calc(#{$min + px} + #{$addMobSize} * ((100vw - 320px) / 1920));
+    #{$prop}: calc(#{$minValue}px + #{$mobileBoost} * ((100vw - 320px) / 1920));
   }
+  
   @media (min-width: config.$bp-tablet) {
-    #{$property}: calc(#{$min + px} + #{$addSize} * (100vw / 1920));
+    #{$prop}: calc(#{$minValue}px + #{$valueDiff} * (100vw / 1920));
   }
 }
 

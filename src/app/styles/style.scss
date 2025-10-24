@@ -173,8 +173,8 @@ body {
   margin-left: auto;
 
   @include common.mediaMaxWidth(config.$bp-lg) {
-    @include common.adaptiveProperty(padding-left, 100, 0);
-    @include common.adaptiveProperty(padding-right, 100, 0);
+    @include common.responsiveProperty(padding-left, 100, 0);
+    @include common.responsiveProperty(padding-right, 100, 0);
   }
 
   @include common.mediaMaxWidth(config.$bp-tablet) {
@@ -190,8 +190,8 @@ body {
     display: flex;
     flex-direction: column;
     gap: 0;
-    @include common.adaptiveProperty(padding-top, 170, 60);
-    @include common.adaptiveProperty(padding-bottom, 50, 15);
+    @include common.responsiveProperty(padding-top, 170, 60);
+    @include common.responsiveProperty(padding-bottom, 50, 15);
 
     &::after {
       content: '';
