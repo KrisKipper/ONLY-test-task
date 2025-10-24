@@ -17,7 +17,7 @@ const tabSlice = createSlice({
         },
         nextTab: (state, action: PayloadAction<number>) => {
             const maxTab = action.payload;
-            state.currentTab = state.currentTab < maxTab ? state.currentTab + 1 : 0;
+            state.currentTab = state.currentTab < maxTab ? state.currentTab + 1 : 1;
         },
         prevTab: (state) => {
             state.currentTab = state.currentTab > 1 ? state.currentTab - 1 : 1;
