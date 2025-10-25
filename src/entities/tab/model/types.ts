@@ -1,21 +1,21 @@
 export type TypeTabStore = {
-  tab: number;
-  nextTab: (max: number) => void;
-  prevTab: () => void;
-  toTab: (tab: number) => void;
+    tab: number;
+    nextTab: (max: number) => void;
+    prevTab: () => void;
+    toTab: (tab: number) => void;
 };
 
 export type YearTab = {
-  name: string;
-  from: string;
-  to: string;
+    name: string;
+    from: string;
+    to: string;
 };
 
 export type YearsTabs = {
-  [key: string | number]: YearTab;
+    [key: number]: YearTab;
 };
 
 export type CirclePosition = {
-  left: string;
-  top: string;
+    left: string;
+    top: string;
 };

@@ -1,0 +1,15 @@
+@use '../../styles/common';
+@use '../../styles/index' as config;
+
+.year_item {
+  font-weight: 700;
+  @include common.responsiveFont(200, 56);
+
+  &.from {
+    color: var(--iris);
+  }
+
+  &.to {
+    color: var(--purple);
+  }
+}

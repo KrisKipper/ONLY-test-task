@@ -1,1 +1,0 @@
-export { SlidersWidget } from './SlidersWidget';

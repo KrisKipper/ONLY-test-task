@@ -1,0 +1,89 @@
+@use '../../../shared/styles/common';
+@use '../../../shared/styles/index' as config;
+
+.tabs_container {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+
+  @include common.mediaMaxWidth(config.$bp-tablet) {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+
+  h1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--black-blue);
+    font-weight: 700;
+    z-index: 1;
+    @include common.responsiveFont(56, 20);
+    @include common.responsiveProperty(padding-left, 78, 10);
+    @include common.responsiveProperty(max-width, 353, 150);
+    @include common.mediaMaxWidth(config.$bp-tablet) {
+      position: relative;
+      padding-left: 0;
+      &::before {
+        display: none;
+      }
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: calc(100% - 14px);
+      width: 5px;
+      background: linear-gradient(180deg, #3877ee 0%, #ef5da8 100%);
+    }
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 1px;
+    background-color: var(--black-blue-20);
+    transform: translate(-50%, -50%);
+
+    @include common.mediaMaxWidth(config.$bp-tablet) {
+      display: none;
+    }
+  }
+
+  .circle_wrapper {
+    position: relative;
+    z-index: 10;
+    width: 530px;
+    height: 530px;
+
+    @include common.mediaMaxWidth(config.$bp-tablet) {
+      width: 100%;
+      min-height: 100px;
+      height: auto;
+      flex: 1;
+    }
+
+    .tab_years {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      display: flex;
+      align-items: center;
+      z-index: 1;
+      @include common.responsiveProperty(gap, 100, 20);
+    }
+  }
+}
