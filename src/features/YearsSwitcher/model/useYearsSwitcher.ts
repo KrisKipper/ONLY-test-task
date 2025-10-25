@@ -1,0 +1,27 @@
+import {useAppDispatch, useAppSelector} from "@/shared/lib";
+import {YEARS_TABS} from "@/shared/api";
+import {nextTab, prevTab} from "@/entities/tab";
+
+export const useYearsSwitcher = () => {
+    const tab = useAppSelector(state => state.tab.currentTab);
+    const dispatch = useAppDispatch();
+    const length = Object.keys(YEARS_TABS).length || 0;
+
+    const isDisabledPrevButton = tab <= 1;
+    const isDisabledNextButton = tab >= length;
+
+    const currentTab = tab.toString().padStart(2, '0');
+    const summaryTabs = length.toString().padStart(2, '0');
+
+    const showPrevTab = () => dispatch(prevTab());
+    const showNextTab = () => dispatch(nextTab(length));
+
+    return {
+        showPrevTab,
+        showNextTab,
+        isDisabledNextButton,
+        isDisabledPrevButton,
+        currentTab,
+        summaryTabs
+    }
+}
