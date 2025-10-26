@@ -1,6 +1,6 @@
-import {useAppDispatch, useAppSelector} from "@/shared/lib";
 import {YEARS_TABS} from "@/shared/api";
 import {nextTab, prevTab} from "@/entities/tab";
+import {useAppDispatch, useAppSelector} from "@/shared/lib/hooks/redux.ts";
 
 export const useYearsSwitcher = () => {
     const tab = useAppSelector(state => state.tab.currentTab);

@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 import {gsap} from 'gsap';
 import {YEARS_TABS} from '@/shared/api';
-import {useAppSelector} from '@/shared/lib';
+import {useAppSelector} from "@/shared/lib/hooks/redux.ts";
 
 export function useYears(type: 'from' | 'to') {
     const tab = useAppSelector(state => state.tab.currentTab);
