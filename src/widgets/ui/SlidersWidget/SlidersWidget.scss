@@ -137,35 +137,7 @@
         padding-bottom: 12dvh;
       }
 
-      .swiper-slide {
-        position: relative;
-        height: 100%;
-        opacity: 0;
-        animation: Open 0.5s forwards;
-        height: 135px;
-        @include common.responsiveProperty(width, 320, 160);
-        @include common.responsiveProperty(margin-right, 80, 25);
-
-        .year {
-          color: var(--blue);
-          margin-bottom: 15px;
-          font-family: var(--bebas), serif;
-          @include common.responsiveFont(25, 16);
-        }
-
-        .description {
-          color: var(--black-blue);
-          display: -webkit-box;
-          -webkit-line-clamp: 3;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
-          line-height: 30px;
-          @include common.responsiveFont(20, 14);
-          @include common.mediaMaxWidth(config.$bp-tablet) {
-            line-height: 145%;
-          }
-        }
-      }
+      
     }
 
     .pagination {

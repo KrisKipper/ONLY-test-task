@@ -6,10 +6,24 @@ import {YEARS_EVENTS} from '@/shared/api';
 import {useSlider} from '@/features/slider-navigation';
 import {ArrowLeftIcon, ArrowRightIcon} from '@/shared/ui/icons';
 import {useIsMobile} from "@/shared/lib/hooks/useIsMobile.ts";
+import {Slide} from "@/shared/ui/Slide/Slide.tsx";
 
 export const Slider: React.FC = () => {
     const hook = useSlider();
     const isMobile = useIsMobile();
+
+    const swiperNavigation = {
+        nextEl: '.swiper_button_right',
+        prevEl: '.swiper_button_left',
+    }
+ 
+    const swiperPagination = {
+        el: '.pagination',
+        clickable: true,
+        renderBullet: (index: number, className: string) => {
+            return `<span class="${className}"></span>`;
+        },
+    }
 
     return (
         <div className="swiper_wrapper">
@@ -22,29 +36,21 @@ export const Slider: React.FC = () => {
                     slidesPerView={'auto'}
                     speed={1000}
                     draggable={true}
-                    navigation={{
-                        nextEl: '.swiper_button_right',
-                        prevEl: '.swiper_button_left',
-                    }}
-                    pagination={{
-                        el: '.pagination',
-                        clickable: true,
-                        renderBullet: (index, className) => {
-                            return `<span class="${className}"></span>`;
-                        },
-                    }}
+                    navigation={swiperNavigation}
+                    pagination={swiperPagination}
                     modules={[Navigation, Autoplay, Pagination]}
                     className="slider"
                 >
                     {YEARS_EVENTS[hook.key]?.length ? (
                         YEARS_EVENTS[hook.key]?.map((el, i) => (
                             <SwiperSlide key={i}>
-                                <div className="year">{el.year}</div>
-                                <div className="description">{el.text}</div>
+                                <Slide sliderItem={el}/>
                             </SwiperSlide>
                         ))
                     ) : (
-                        <div>Нет данных</div>
+                        <SwiperSlide>
+                            <div>Нет данных</div>
+                        </SwiperSlide>
                     )}
                 </Swiper>
                 <div className="swiper_button_left swiper_button">
