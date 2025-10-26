@@ -8,7 +8,7 @@ type Props = {
 
 export const Slide = ({sliderItem}: Props) => {
     return (
-        <div className="swiper-slide">
+        <div className="slide">
             <div className="year">{sliderItem.year}</div>
             <div className="description">{sliderItem.text}</div>
         </div>

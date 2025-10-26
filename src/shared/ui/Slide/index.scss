@@ -1,15 +1,13 @@
 @use '../../styles/index' as config;
 
-.swiper-slide {
+.slide {
   position: relative;
   height: 140px;
   min-height: max-content;
   width: 320px;
-  margin-right: 80px;
 
   @media (max-width: config.$bp-tablet) {
     width: 160px;
-    margin-right: 25px;
   }
 
   .year {

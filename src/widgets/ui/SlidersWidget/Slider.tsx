@@ -31,9 +31,10 @@ export const Slider: React.FC = () => {
                 <Swiper
                     ref={sliderRef}
                     loop={false}
-                    spaceBetween={0}
+                    spaceBetween={isMobile ? 25 : 80}
                     allowTouchMove={true}
-                    slidesPerView={'auto'}
+                    slidesPerView={isMobile ? 1.5 : 3}
+                    centeredSlides={isMobile}
                     speed={1000}
                     draggable={true}
                     navigation={swiperNavigation}
