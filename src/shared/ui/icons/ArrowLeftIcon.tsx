@@ -4,12 +4,14 @@ interface ArrowLeftIconProps {
   width?: number;
   height?: number;
   className?: string;
+  strokeColor?: string;
 }
 
 export const ArrowLeftIcon: React.FC<ArrowLeftIconProps> = ({ 
   width = 10, 
   height = 14, 
-  className 
+  className,
+  strokeColor = "#42567A"
 }) => {
   return (
     <svg
@@ -22,7 +24,7 @@ export const ArrowLeftIcon: React.FC<ArrowLeftIconProps> = ({
     >
       <path
         d="M8.49988 0.750001L2.24988 7L8.49988 13.25"
-        stroke="#42567A"
+        stroke={strokeColor}
         strokeWidth="2"
       />
     </svg>
