@@ -1,6 +1,6 @@
-import {YEARS_TABS} from '@/shared/api';
-import type {CirclePosition} from '@/entities/tab';
-import {setTab} from '@/entities/tab';
+import {YEARS_TABS} from '@/shared/api/data';
+import type {CirclePosition} from '@/entities/tab/model/types';
+import {setTab} from '@/entities/tab/model/slice';
 import {useMemo} from 'react';
 import {CIRCLE_CONFIG} from '@/shared/config/constants.ts';
 import {useAppDispatch, useAppSelector} from "@/shared/lib/hooks/redux.ts";

@@ -2,11 +2,11 @@ import React from 'react';
 import 'swiper/css';
 import {Swiper, SwiperSlide} from 'swiper/react';
 import {Autoplay, Navigation, Pagination} from 'swiper/modules';
-import {YEARS_EVENTS} from '@/shared/api';
-import {useSlider} from '@/features/slider-navigation';
+import {YEARS_EVENTS} from '@/shared/api/data';
+import {useSlider} from '@/features/slider-navigation/model/useSlider';
 import {ArrowLeftIcon, ArrowRightIcon} from '@/shared/ui/icons';
 import {useIsMobile} from "@/shared/lib/hooks/useIsMobile.ts";
-import {Slide} from "@/shared/ui/Slide/Slide.tsx";
+import {Slide} from "@/shared/ui/Slide/Slide";
 
 export const Slider: React.FC = () => {
     const {slider, sliderRef, key} = useSlider();
@@ -42,7 +42,7 @@ export const Slider: React.FC = () => {
                     className="slider"
                 >
                     {YEARS_EVENTS[key]?.length ? (
-                        YEARS_EVENTS[key]?.map((el, i) => (
+                        YEARS_EVENTS[key]?.map((el: any, i: number) => (
                             <SwiperSlide key={i}>
                                 <Slide sliderItem={el}/>
                             </SwiperSlide>

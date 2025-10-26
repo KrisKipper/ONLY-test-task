@@ -1,5 +1,5 @@
 import React from 'react';
-import {useYears} from '@/features/tab-switching';
+import {useYears} from '@/features/tab-switching/model/useYears';
 import './index.scss';
 
 interface YearItemProps {

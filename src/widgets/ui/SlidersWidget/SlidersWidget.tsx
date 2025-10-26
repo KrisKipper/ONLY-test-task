@@ -1,6 +1,6 @@
 import React from 'react';
-import {YearsSwitcher} from '@/features/YearsSwitcher/YearsSwitcher.tsx';
-import {Slider} from './Slider.tsx';
+import {YearsSwitcher} from '@/features/YearsSwitcher/YearsSwitcher';
+import {Slider} from './Slider';
 import './SlidersWidget.scss';
 
 export const SlidersWidget: React.FC = () => {

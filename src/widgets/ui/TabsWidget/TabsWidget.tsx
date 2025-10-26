@@ -1,6 +1,6 @@
 import React from 'react';
-import {Circle} from '@/features/Circle/Circle.tsx';
-import {Years} from './Years.tsx';
+import {Circle} from '@/features/Circle/Circle';
+import {Years} from './Years';
 import './TabsWidget.scss';
 
 export const TabsWidget: React.FC = () => {

@@ -1,5 +1,5 @@
 import React from "react";
-import type {SliderItem} from "@/entities/slider";
+import type {SliderItem} from "@/entities/slider/model/types";
 import './index.scss';
 
 type Props = {

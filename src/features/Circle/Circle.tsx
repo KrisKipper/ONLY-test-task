@@ -1,8 +1,8 @@
 import React from 'react';
-import {YEARS_TABS} from '@/shared/api';
-import type {CirclePosition} from '@/entities/tab';
-import {CirclePoint} from '@/shared/ui/CirclePoint/CirclePoint.tsx';
-import {useCircle} from "@/features/Circle/model/useCircle.ts";
+import {YEARS_TABS} from '@/shared/api/data';
+import type {CirclePosition} from '@/entities/tab/model/types';
+import {CirclePoint} from '@/shared/ui/CirclePoint/CirclePoint';
+import {useCircle} from "@/features/Circle/model/useCircle";
 import './Circle.scss'
 
 

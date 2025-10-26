@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { tabReducer } from '@/entities/tab';
+import { tabReducer } from '@/entities/tab/model/slice';
 
 export const store = configureStore({
   reducer: {

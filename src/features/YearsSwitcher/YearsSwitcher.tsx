@@ -1,6 +1,6 @@
 import React from 'react';
 import {ArrowLeftIcon, ArrowRightIcon} from '@/shared/ui/icons';
-import {useYearsSwitcher} from "@/features/YearsSwitcher/model/useYearsSwitcher.ts";
+import {useYearsSwitcher} from "@/features/YearsSwitcher/model/useYearsSwitcher";
 import './index.scss';
 
 export const YearsSwitcher: React.FC = () => {

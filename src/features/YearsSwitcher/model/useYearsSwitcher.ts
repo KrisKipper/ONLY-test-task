@@ -1,5 +1,5 @@
-import {YEARS_TABS} from "@/shared/api";
-import {nextTab, prevTab} from "@/entities/tab";
+import {YEARS_TABS} from "@/shared/api/data";
+import {nextTab, prevTab} from "@/entities/tab/model/slice";
 import {useAppDispatch, useAppSelector} from "@/shared/lib/hooks/redux.ts";
 
 export const useYearsSwitcher = () => {
