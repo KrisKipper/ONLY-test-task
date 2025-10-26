@@ -81,11 +81,17 @@
 
       @media (max-width: config.$bp-tablet) {
         padding-bottom: 12dvh;
-        
+        padding-left: 0;
+
+        .swiper-wrapper {
+          align-items: flex-start;
+        }
+
         .swiper-slide {
           opacity: 0.5;
           transition: opacity 0.3s ease;
-          
+          width: auto;
+
           &.swiper-slide-active {
             opacity: 1;
           }
@@ -95,7 +101,7 @@
 
     .pagination {
       position: absolute;
-      bottom: 0;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 5;

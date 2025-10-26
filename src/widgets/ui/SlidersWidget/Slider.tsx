@@ -34,7 +34,6 @@ export const Slider: React.FC = () => {
                     spaceBetween={isMobile ? 25 : 80}
                     allowTouchMove={true}
                     slidesPerView={isMobile ? 1.5 : 3}
-                    centeredSlides={isMobile}
                     speed={1000}
                     draggable={true}
                     navigation={swiperNavigation}
@@ -55,10 +54,10 @@ export const Slider: React.FC = () => {
                     )}
                 </Swiper>
                 <div className="swiper_button_left swiper_button">
-                    <ArrowLeftIcon width={7} height={11} strokeColor="#3877EE"/>
+                    <ArrowLeftIcon width={3} height={6} strokeColor="#3877EE"/>
                 </div>
                 <div className="swiper_button_right swiper_button">
-                    <ArrowRightIcon width={7} height={11} strokeColor="#3877EE"/>
+                    <ArrowRightIcon width={3} height={6} strokeColor="#3877EE"/>
                 </div>
             </div>
             {isMobile && <div className="pagination"></div>}
