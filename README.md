@@ -1,15 +1,98 @@
-# only-test
+# Only Test Project
 
-To install dependencies:
+Проект на React с TypeScript, Redux Toolkit и Webpack.
+
+## Требования
+
+- Node.js (версия 14 или выше)
+- npm
+
+## Установка зависимостей
 
 ```bash
-bun install
+npm install
 ```
 
-To run:
+## Доступные команды
+
+### Запуск проекта в режиме разработки
 
 ```bash
-bun run index.ts
+npm start
+# или
+npm run dev
 ```
 
-This project was created using `bun init` in bun v1.2.19. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+Проект будет автоматически запущен на порту 3000. Если порт 3000 занят, система автоматически найдет следующий свободный порт (3001, 3002 и т.д.). Адрес будет отображен в консоли после запуска.
+
+### Сборка проекта для production
+
+```bash
+npm run build
+# или
+npm run prod
+```
+
+Собранные файлы будут находиться в папке `dist/`.
+
+### Линтинг
+
+```bash
+# Проверка кода линтером
+npm run lint
+
+# Автоматическое исправление ошибок
+npm run lint:fix
+```
+
+### Форматирование кода
+
+```bash
+# Форматирование кода
+npm run format
+
+# Проверка форматирования
+npm run format:check
+```
+
+### Автоматическое исправление (линт + форматирование)
+
+```bash
+npm run fix
+```
+
+## Структура проекта
+
+```
+src/
+├── app/              # Конфигурация приложения
+│   ├── providers/    # Провайдеры (Redux store)
+│   └── styles/       # Глобальные стили
+├── entities/         # Бизнес-сущности
+│   └── tab/          # Модель табов
+├── features/         # Фичи приложения
+│   ├── Circle/       # Компонент круга
+│   ├── slider-navigation/  # Навигация слайдера
+│   ├── tab-switching/      # Переключение табов
+│   └── YearsSwitcher/      # Переключатель годов
+├── pages/            # Страницы
+│   └── main-page/    # Главная страница
+├── shared/           # Общие компоненты и утилиты
+│   ├── api/          # API и данные
+│   ├── config/       # Конфигурация
+│   ├── lib/          # Библиотеки и хуки
+│   ├── styles/       # Общие стили
+│   └── ui/           # UI компоненты
+└── widgets/          # Виджеты
+    └── ui/           # UI виджеты
+```
+
+## Технологии
+
+- React 19
+- TypeScript
+- Redux Toolkit
+- Webpack 5
+- GSAP
+- Swiper
+- SCSS

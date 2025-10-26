@@ -5,6 +5,9 @@ import HtmlWebpackPlugin from 'html-webpack-plugin';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// Получаем порт из переменной окружения или используем 3000 по умолчанию
+const port = parseInt(process.env.PORT || '3000', 10);
+
 export default {
     mode: 'development',
     entry: './src/main.tsx',
@@ -49,7 +52,13 @@ export default {
     ],
     devServer: {
         static: './dist',
-        port: 3000,
-        hot: true
+        port: port,
+        hot: true,
+        open: true,
+        compress: true,
+        historyApiFallback: true,
+        client: {
+            overlay: true,
+        },
     }
 };

@@ -1,8 +1,8 @@
 export type YearTab = {
-    name: string;
-    from: string;
-    to: string;
+  name: string;
+  from: string;
+  to: string;
 };
 export type YearsTabs = {
-    [key: number]: YearTab;
+  [key: number]: YearTab;
 };

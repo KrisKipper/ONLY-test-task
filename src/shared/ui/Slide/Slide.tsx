@@ -1,16 +1,16 @@
-import React from "react";
+import React from 'react';
 import './index.scss';
-import type {SliderItem} from "@/shared/lib/types/slider.ts";
+import type { SliderItem } from '@/shared/lib/types/slider.ts';
 
 type Props = {
-    sliderItem: SliderItem,
-}
+  sliderItem: SliderItem;
+};
 
-export const Slide = ({sliderItem}: Props) => {
-    return (
-        <div className="slide">
-            <div className="year">{sliderItem.year}</div>
-            <div className="description">{sliderItem.text}</div>
-        </div>
-    )
-}
+export const Slide = ({ sliderItem }: Props) => {
+  return (
+    <div className="slide">
+      <div className="year">{sliderItem.year}</div>
+      <div className="description">{sliderItem.text}</div>
+    </div>
+  );
+};

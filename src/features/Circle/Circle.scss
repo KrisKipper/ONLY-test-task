@@ -53,8 +53,9 @@
       color: var(--black-blue);
       font-size: 20px;
       opacity: 0;
-      transition: 0.3s opacity,
-      1s transform;
+      transition:
+        0.3s opacity,
+        1s transform;
     }
 
     &.active {

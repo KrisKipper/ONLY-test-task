@@ -1,4 +1,4 @@
 export type CirclePosition = {
-    left: string;
-    top: string;
+  left: string;
+  top: string;
 };
