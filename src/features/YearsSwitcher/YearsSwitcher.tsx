@@ -1,6 +1,7 @@
 import React from 'react';
 import {ArrowLeftIcon, ArrowRightIcon} from '@/shared/ui/icons';
 import {useYearsSwitcher} from "@/features/YearsSwitcher/model/useYearsSwitcher.ts";
+import './index.scss';
 
 export const YearsSwitcher: React.FC = () => {
     const {
@@ -13,7 +14,7 @@ export const YearsSwitcher: React.FC = () => {
     } = useYearsSwitcher();
 
     return (
-        <div className="buttons_block">
+        <div className="container">
             <div className="tabs">
                 {currentTab} / {summaryTabs}
             </div>
