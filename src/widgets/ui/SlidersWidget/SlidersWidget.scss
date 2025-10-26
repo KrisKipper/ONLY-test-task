@@ -16,8 +16,8 @@
     position: relative;
     padding: 0 80px;
 
-    @media (max-width: config.$bp-md) {
-      padding: 0 40px;
+    @media (max-width: config.$bp-tablet) {
+      padding: 0;
     }
 
     .anim_wrapper {
