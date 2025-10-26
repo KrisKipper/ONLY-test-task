@@ -2,13 +2,14 @@ import {useEffect, useRef, useState} from 'react';
 import type {SwiperRef} from 'swiper/react';
 import {gsap} from 'gsap';
 import {useAppSelector} from "@/shared/lib/hooks/redux.ts";
+import {selectCurrentTab} from "@/entities/tab/model/selectors.ts";
 
 export function useSlider() {
     const [key, setKey] = useState<number>(1);
     const slider = useRef<HTMLDivElement | null>(null);
     const sliderRef = useRef<SwiperRef | null>(null);
     const timeout = useRef<NodeJS.Timeout | null>(null);
-    const tab = useAppSelector(state => state.tab.currentTab);
+    const tab = useAppSelector(selectCurrentTab);
 
     const anim = () => {
         if (key === tab) return;

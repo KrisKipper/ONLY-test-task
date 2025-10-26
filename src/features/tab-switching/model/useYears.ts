@@ -2,9 +2,10 @@ import {useEffect, useState} from 'react';
 import {gsap} from 'gsap';
 import {YEARS_TABS} from '@/shared/api/data';
 import {useAppSelector} from "@/shared/lib/hooks/redux.ts";
+import {selectCurrentTab} from "@/entities/tab/model/selectors.ts";
 
 export function useYears(type: 'from' | 'to') {
-    const tab = useAppSelector(state => state.tab.currentTab);
+    const tab = useAppSelector(selectCurrentTab);
     const new_value: number = Number(YEARS_TABS[tab]?.[type]);
     const [current, setCurrent] = useState<number>(new_value);
 

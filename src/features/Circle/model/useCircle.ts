@@ -4,13 +4,14 @@ import {useMemo} from 'react';
 import {CIRCLE_CONFIG} from '@/shared/config/constants.ts';
 import {useAppDispatch, useAppSelector} from "@/shared/lib/hooks/redux.ts";
 import type {CirclePosition} from "@/shared/lib/types/circle.ts";
+import {selectCurrentTab} from "@/entities/tab/model/selectors.ts";
 
 interface NavigationPoint {
     position: CirclePosition;
 }
 
 export const useCircle = () => {
-    const currentTab = useAppSelector(state => state.tab.currentTab);
+    const currentTab = useAppSelector(selectCurrentTab);
     const dispatch = useAppDispatch();
 
     const totalSections = Object.keys(YEARS_TABS)?.length;

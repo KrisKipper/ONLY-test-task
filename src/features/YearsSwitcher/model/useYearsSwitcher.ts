@@ -1,9 +1,10 @@
 import {YEARS_TABS} from "@/shared/api/data";
 import {nextTab, prevTab} from "@/entities/tab/model/slice";
 import {useAppDispatch, useAppSelector} from "@/shared/lib/hooks/redux.ts";
+import {selectCurrentTab} from "@/entities/tab/model/selectors.ts";
 
 export const useYearsSwitcher = () => {
-    const tab = useAppSelector(state => state.tab.currentTab);
+    const tab = useAppSelector(selectCurrentTab);
     const dispatch = useAppDispatch();
     const length = Object.keys(YEARS_TABS).length || 0;
 
