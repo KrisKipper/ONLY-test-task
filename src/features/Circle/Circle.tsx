@@ -1,9 +1,9 @@
 import React from 'react';
 import {YEARS_TABS} from '@/shared/api/data';
-import type {CirclePosition} from '@/entities/tab/model/types';
 import {CirclePoint} from '@/shared/ui/CirclePoint/CirclePoint';
 import {useCircle} from "@/features/Circle/model/useCircle";
 import './Circle.scss'
+import type {CirclePosition} from "@/shared/lib/types/circle.ts";
 
 
 interface NavigationPoint {

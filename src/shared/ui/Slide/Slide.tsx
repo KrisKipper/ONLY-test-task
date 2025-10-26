@@ -1,6 +1,6 @@
 import React from "react";
-import type {SliderItem} from "@/entities/slider/model/types";
 import './index.scss';
+import type {SliderItem} from "@/shared/lib/types/slider.ts";
 
 type Props = {
     sliderItem: SliderItem,
