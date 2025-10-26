@@ -9,14 +9,14 @@ import {useIsMobile} from "@/shared/lib/hooks/useIsMobile.ts";
 import {Slide} from "@/shared/ui/Slide/Slide.tsx";
 
 export const Slider: React.FC = () => {
-    const hook = useSlider();
+    const {slider, sliderRef, key} = useSlider();
     const isMobile = useIsMobile();
 
     const swiperNavigation = {
         nextEl: '.swiper_button_right',
         prevEl: '.swiper_button_left',
     }
- 
+
     const swiperPagination = {
         el: '.pagination',
         clickable: true,
@@ -27,9 +27,9 @@ export const Slider: React.FC = () => {
 
     return (
         <div className="swiper_wrapper">
-            <div className="anim_wrapper active" ref={hook.slider}>
+            <div className="anim_wrapper active" ref={slider}>
                 <Swiper
-                    ref={hook.sliderRef}
+                    ref={sliderRef}
                     loop={false}
                     spaceBetween={0}
                     allowTouchMove={true}
@@ -41,8 +41,8 @@ export const Slider: React.FC = () => {
                     modules={[Navigation, Autoplay, Pagination]}
                     className="slider"
                 >
-                    {YEARS_EVENTS[hook.key]?.length ? (
-                        YEARS_EVENTS[hook.key]?.map((el, i) => (
+                    {YEARS_EVENTS[key]?.length ? (
+                        YEARS_EVENTS[key]?.map((el, i) => (
                             <SwiperSlide key={i}>
                                 <Slide sliderItem={el}/>
                             </SwiperSlide>
