@@ -1,9 +1,12 @@
-@use '../../styles/common';
 @use '../../styles/index' as config;
 
 .year_item {
   font-weight: 700;
-  @include common.responsiveFont(200, 56);
+  font-size: 200px;
+
+  @media (max-width: config.$bp-md) {
+    font-size: 56px;
+  }
 
   &.from {
     color: var(--iris);

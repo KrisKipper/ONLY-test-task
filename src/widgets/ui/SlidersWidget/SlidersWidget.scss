@@ -1,22 +1,23 @@
-@use '../../../shared/styles/common';
 @use '../../../shared/styles/index' as config;
 
 .sliders_container {
   position: relative;
+  padding-top: 56px;
 
-  @include common.responsiveProperty(padding-top, 56, 20);
+  @media (max-width: config.$bp-md) {
+    padding-top: 20px;
+  }
 
-  @include common.mediaMaxWidth(config.$bp-tablet) {
+  @media (max-width: config.$bp-md) {
     padding-top: 0;
   }
 
   .swiper_wrapper {
     position: relative;
-    @include common.responsiveProperty(padding-left, 80, 40);
-    @include common.responsiveProperty(padding-right, 80, 40);
-    @include common.mediaMaxWidth(config.$bp-tablet) {
-      padding-left: 0;
-      padding-right: 0;
+    padding: 0 80px;
+
+    @media (max-width: config.$bp-md) {
+      padding: 0 40px;
     }
 
     .anim_wrapper {
@@ -24,7 +25,7 @@
       transform: translateY(10%);
       transition: 0.5s;
 
-      @include common.mediaMaxWidth(config.$bp-tablet) {
+      @media (max-width: config.$bp-tablet) {
         padding-top: 20px;
         border-top: 1px solid var(--grey);
       }
@@ -46,21 +47,20 @@
       justify-content: center;
       box-shadow: 0 0 5px 0 #3878eeb7;
       cursor: pointer;
-      @include common.responsiveProperty(width, 40, 25);
-      @include common.responsiveProperty(height, 40, 25);
+      width: 40px;
+      height: 40px;
+
+      @media (max-width: config.$bp-tablet) {
+        width: 25px;
+        height: 25px;
+      }
 
       &.swiper-button-disabled {
         opacity: 0;
       }
 
-      @include common.mediaMaxWidth(config.$bp-tablet) {
+      @media (max-width: config.$bp-tablet) {
         display: none;
-      }
-
-      @include common.mediaMinWidth(config.$bp-md) {
-        &:hover {
-          box-shadow: 0 0 12px 0 #3878eeb7;
-        }
       }
     }
 
@@ -79,11 +79,9 @@
     .slider {
       width: 100%;
 
-      @include common.mediaMaxWidth(config.$bp-tablet) {
+      @media (max-width: config.$bp-tablet) {
         padding-bottom: 12dvh;
       }
-
-
     }
 
     .pagination {
@@ -95,10 +93,6 @@
       display: flex;
       align-items: center;
       gap: 10px;
-
-      @include common.mediaMinWidth(769) {
-        display: none;
-      }
 
       .swiper-pagination-bullet {
         flex: 1;

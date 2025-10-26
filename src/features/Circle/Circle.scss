@@ -1,4 +1,3 @@
-@use '../../shared/styles/common';
 @use '../../shared/styles/index' as config;
 
 .circle {
@@ -68,20 +67,14 @@
       }
     }
 
-    @include common.mediaMinWidth(config.$bp-md) {
-      &:hover {
-        width: 56px;
-        height: 56px;
-        background-color: var(--background);
+    &:hover {
+      width: 56px;
+      height: 56px;
+      background-color: var(--background);
 
-        p {
-          opacity: 1;
-        }
+      p {
+        opacity: 1;
       }
     }
-  }
-
-  @include common.mediaMaxWidth(config.$bp-tablet) {
-    display: none;
   }
 }

@@ -1,4 +1,3 @@
-@use '../../../shared/styles/common';
 @use '../../../shared/styles/index' as config;
 
 .tabs_container {
@@ -9,7 +8,7 @@
   justify-content: center;
   flex: 1;
 
-  @include common.mediaMaxWidth(config.$bp-tablet) {
+  @media (max-width: config.$bp-tablet) {
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
@@ -23,16 +22,9 @@
     color: var(--black-blue);
     font-weight: 700;
     z-index: 1;
-    @include common.responsiveFont(56, 20);
-    @include common.responsiveProperty(padding-left, 78, 10);
-    @include common.responsiveProperty(max-width, 353, 150);
-    @include common.mediaMaxWidth(config.$bp-tablet) {
-      position: relative;
-      padding-left: 0;
-      &::before {
-        display: none;
-      }
-    }
+    padding-left: 80px;
+    max-width: 431px;
+    font-size: 56px;
 
     &::before {
       content: '';
@@ -43,6 +35,18 @@
       height: calc(100% - 14px);
       width: 5px;
       background: linear-gradient(180deg, #3877ee 0%, #ef5da8 100%);
+    }
+
+    @media (max-width: config.$bp-tablet) {
+      padding-left: 0;
+      max-width: 123px;
+      font-size: 20px;
+      position: relative;
+
+
+      &::before {
+        display: none;
+      }
     }
   }
 
@@ -56,7 +60,7 @@
     background-color: var(--black-blue-20);
     transform: translate(-50%, -50%);
 
-    @include common.mediaMaxWidth(config.$bp-tablet) {
+    @media (max-width: config.$bp-tablet) {
       display: none;
     }
   }
@@ -67,7 +71,7 @@
     width: 530px;
     height: 530px;
 
-    @include common.mediaMaxWidth(config.$bp-tablet) {
+    @media (max-width: config.$bp-tablet) {
       width: 100%;
       min-height: 100px;
       height: auto;
@@ -83,7 +87,11 @@
       display: flex;
       align-items: center;
       z-index: 1;
-      @include common.responsiveProperty(gap, 100, 20);
+      gap: 100px;
+
+      @media (max-width: config.$bp-tablet) {
+        gap: 20px;
+      }
     }
   }
 }
