@@ -6,7 +6,6 @@
   "scripts": {
     "start": "node dev-server.js",
     "build": "webpack",
-    "build:prod": "webpack --config webpack.prod.js",
     "dev": "node dev-server.js",
     "prod": "webpack --mode production",
     "lint": "eslint src --ext .ts,.tsx,.js,.jsx",
