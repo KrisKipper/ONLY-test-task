@@ -7,6 +7,7 @@ import { useSlider } from '@/features/navigation/model/useSlider';
 import { ArrowLeftIcon, ArrowRightIcon } from '@/shared/ui/icons';
 import { useIsMobile } from '@/shared/lib/hooks/useIsMobile.ts';
 import { Slide } from '@/shared/ui/Slide/Slide';
+import type { SliderItem } from '@/shared/lib/types/slider.ts';
 
 export const Slider: React.FC = () => {
   const { slider, sliderRef, key } = useSlider();
@@ -42,7 +43,7 @@ export const Slider: React.FC = () => {
           className="slider"
         >
           {YEARS_EVENTS[key]?.length ? (
-            YEARS_EVENTS[key]?.map((el: any, i: number) => (
+            YEARS_EVENTS[key]?.map((el: SliderItem, i: number) => (
               <SwiperSlide key={i}>
                 <Slide sliderItem={el} />
               </SwiperSlide>
